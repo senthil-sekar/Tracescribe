@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">How Tracescribe works</title>
+  <desc id="desc">Your service marks business operations with Scribe.Begin, which adds intent, expected and actual outcome, failure class, decisions and redacted context to OpenTelemetry spans. Any OTLP backend stores them: Jaeger, Grafana Tempo, Grafana Loki, Azure Monitor or OTLP/JSON files. The tracescribe-mcp server reads them back and gives an AI agent a compact digest that names the root cause, including a semantic failure that error-rate alerting would miss.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .card { fill: #f6f8fa; stroke: #d0d7de; }
+    .code { fill: #0d1117; }
+    .head { fill: #1f2328; font: 600 17px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .step { fill: #6639ba; font: 700 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.08em; }
+    .sub { fill: #59636e; font: 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .label { fill: #1f2328; font: 600 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .pill { fill: #ffffff; stroke: #d0d7de; }
+    .mono { white-space: pre; font: 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+    .c-text { fill: #e6edf3; }
+    .c-kw { fill: #ff7b72; }
+    .c-str { fill: #a5d6ff; }
+    .c-fn { fill: #d2a8ff; }
+    .c-dim { fill: #8b949e; }
+    .attr-k { fill: #6639ba; }
+    .attr-v { fill: #1f2328; }
+    .fail { fill: #cf222e; font-weight: 700; }
+    .wrong { fill: #9a6700; font-weight: 700; }
+    .ok { fill: #1a7f37; font-weight: 700; }
+    .flow { stroke: #8250df; stroke-width: 2.5; fill: none; }
+    .flow-head { fill: #8250df; }
+    .flow-label { fill: #8250df; font: 600 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .bubble { fill: #ddf4ff; stroke: #54aeff; }
+    .bubble-text { fill: #0a3069; font: 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .tools { fill: #6639ba; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .card { fill: #161b22; stroke: #30363d; }
+      .code { fill: #010409; }
+      .head, .label, .attr-v { fill: #e6edf3; }
+      .step, .attr-k, .tools { fill: #d2a8ff; }
+      .sub { fill: #9198a1; }
+      .pill { fill: #0d1117; stroke: #30363d; }
+      .fail { fill: #ff7b72; }
+      .wrong { fill: #d29922; }
+      .ok { fill: #3fb950; }
+      .flow { stroke: #a371f7; }
+      .flow-head, .flow-label { fill: #a371f7; }
+      .bubble { fill: #0c2d6b; stroke: #1f6feb; }
+      .bubble-text { fill: #cae8ff; }
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1200" height="500" rx="12"/>
+
+  <!-- 1. Emit -->
+  <text class="step" x="30" y="42">1 · EMIT</text>
+  <text class="head" x="30" y="66">Your service names what it's doing</text>
+
+  <rect class="code" x="30" y="84" width="390" height="138" rx="8"/>
+  <text class="mono" x="46" y="110"><tspan class="c-kw">using var</tspan><tspan class="c-text"> op = Scribe.</tspan><tspan class="c-fn">Begin</tspan><tspan class="c-text">(</tspan></text>
+  <text class="mono" x="46" y="130"><tspan class="c-str">  "claim.fnol.submit"</tspan><tspan class="c-text">,</tspan></text>
+  <text class="mono" x="46" y="150"><tspan class="c-text">  expected: </tspan><tspan class="c-str">"claim accepted"</tspan><tspan class="c-text">);</tspan></text>
+  <text class="mono" x="46" y="176"><tspan class="c-text">op.</tspan><tspan class="c-fn">Decide</tspan><tspan class="c-text">(</tspan><tspan class="c-str">"vin.fallback"</tspan><tspan class="c-text">, …);</tspan></text>
+  <text class="mono" x="46" y="200"><tspan class="c-text">op.</tspan><tspan class="c-fn">Mismatch</tspan><tspan class="c-text">(actual, reason);  </tspan><tspan class="c-dim">// wrong result</tspan></text>
+
+  <text class="sub" x="30" y="250">becomes plain OpenTelemetry attributes on the spans:</text>
+  <rect class="card" x="30" y="262" width="390" height="190" rx="8"/>
+  <text class="mono" x="46" y="290"><tspan class="attr-k">tracescribe.intent</tspan><tspan class="attr-v"> = claim.fnol.submit</tspan></text>
+  <text class="mono" x="46" y="316"><tspan class="attr-k">outcome.expected</tspan><tspan class="attr-v"> = claim accepted</tspan></text>
+  <text class="mono" x="46" y="342"><tspan class="attr-k">outcome.matched</tspan><tspan class="attr-v"> = </tspan><tspan class="wrong">false</tspan></text>
+  <text class="mono" x="46" y="368"><tspan class="attr-k">failure.class</tspan><tspan class="attr-v"> = dependency.timeout </tspan><tspan class="c-dim">(inferred)</tspan></text>
+  <text class="mono" x="46" y="394"><tspan class="attr-k">decision</tspan><tspan class="attr-v"> ▸ vin.fallback → first_vehicle</tspan></text>
+  <text class="mono" x="46" y="420"><tspan class="attr-k">context.email</tspan><tspan class="attr-v"> = [REDACTED:email]</tspan></text>
+  <text class="sub" x="46" y="442">PII masked before export</text>
+
+  <!-- flow 1 → 2 -->
+  <path class="flow" d="M432 270 L486 270"/>
+  <polygon class="flow-head" points="486,263 498,270 486,277"/>
+  <text class="flow-label" x="440" y="258">OTLP</text>
+
+  <!-- 2. Store -->
+  <text class="step" x="510" y="42">2 · STORE</text>
+  <text class="head" x="510" y="66">Any OTLP backend</text>
+  <rect class="pill" x="510" y="96" width="190" height="44" rx="22"/>
+  <text class="label" x="605" y="123" text-anchor="middle">Jaeger</text>
+  <rect class="pill" x="510" y="152" width="190" height="44" rx="22"/>
+  <text class="label" x="605" y="179" text-anchor="middle">Grafana Tempo</text>
+  <rect class="pill" x="510" y="208" width="190" height="44" rx="22"/>
+  <text class="label" x="605" y="235" text-anchor="middle">Grafana Loki</text>
+  <rect class="pill" x="510" y="264" width="190" height="44" rx="22"/>
+  <text class="label" x="605" y="291" text-anchor="middle">Azure Monitor</text>
+  <rect class="pill" x="510" y="320" width="190" height="44" rx="22"/>
+  <text class="label" x="605" y="347" text-anchor="middle">OTLP/JSON files</text>
+  <text class="sub" x="605" y="394" text-anchor="middle">no vendor lock-in:</text>
+  <text class="sub" x="605" y="412" text-anchor="middle">it's all standard OTel data</text>
+
+  <!-- flow 2 → 3 -->
+  <path class="flow" d="M712 270 L766 270"/>
+  <polygon class="flow-head" points="766,263 778,270 766,277"/>
+  <text class="flow-label" x="742" y="258" text-anchor="middle">MCP</text>
+
+  <!-- 3. Triage -->
+  <text class="step" x="790" y="42">3 · TRIAGE</text>
+  <text class="head" x="790" y="66">An AI agent finds the root cause</text>
+
+  <rect class="bubble" x="790" y="84" width="380" height="40" rx="14"/>
+  <text class="bubble-text" x="806" y="109">“What failed in claims-api in the last hour?”</text>
+
+  <text class="mono tools" x="790" y="150">tracescribe-mcp ▸ find_failures · get_trace_digest</text>
+
+  <rect class="card" x="790" y="164" width="380" height="288" rx="8"/>
+  <text class="mono" x="806" y="192"><tspan class="fail">[FAIL]</tspan><tspan class="attr-v"> claim.fnol.submit</tspan></text>
+  <text class="mono" x="806" y="212"><tspan class="c-dim">│ </tspan><tspan class="attr-v">expected: claim accepted</tspan></text>
+  <text class="mono" x="806" y="232"><tspan class="c-dim">│ </tspan><tspan class="attr-v">decision: vin.fallback</tspan></text>
+  <text class="mono" x="806" y="252"><tspan class="c-dim">├─ </tspan><tspan class="ok">[OK]</tspan><tspan class="attr-v"> policy.lookup </tspan><tspan class="c-dim">(+5 healthy)</tspan></text>
+  <text class="mono" x="806" y="272"><tspan class="c-dim">├─ </tspan><tspan class="fail">[FAIL]</tspan><tspan class="attr-v"> execute_tool decode_vin</tspan></text>
+  <text class="mono" x="806" y="292"><tspan class="c-dim">│     </tspan><tspan class="attr-v">class=dependency.timeout</tspan></text>
+  <text class="mono" x="806" y="312"><tspan class="c-dim">└─ </tspan><tspan class="wrong">[WRONG]</tspan><tspan class="attr-v"> coverage.check</tspan></text>
+  <text class="mono" x="806" y="332"><tspan class="c-dim">      </tspan><tspan class="attr-v">checked the wrong vehicle</tspan></text>
+  <text class="mono" x="806" y="364"><tspan class="attr-k">ROOT CAUSE CANDIDATES</tspan></text>
+  <text class="mono" x="806" y="386"><tspan class="attr-v">1. decode_vin timed out </tspan><tspan class="c-dim">(retryable)</tspan></text>
+  <text class="mono" x="806" y="408"><tspan class="attr-v">2. coverage.check: </tspan><tspan class="wrong">semantic failure</tspan></text>
+  <text class="sub" x="806" y="438">the bug error-rate alerts never see</text>
+
+  <text class="sub" x="600" y="484" text-anchor="middle">Tracescribe · OpenTelemetry conventions for triage + an MCP server for AI agents · .NET 8, .NET 10, .NET Framework</text>
+</svg>
