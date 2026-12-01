@@ -6,6 +6,8 @@
 [![NuGet](https://img.shields.io/nuget/vpre/Tracescribe.Mcp?label=Tracescribe.Mcp)](https://www.nuget.org/packages/Tracescribe.Mcp)
 [![dotnet](https://github.com/senthil-sekar/Tracescribe/actions/workflows/dotnet.yml/badge.svg)](https://github.com/senthil-sekar/Tracescribe/actions/workflows/dotnet.yml)
 
+![Your service names what it's doing with Scribe.Begin; the signals travel as plain OpenTelemetry data to Jaeger, Tempo, Loki, Azure Monitor or OTLP files; tracescribe-mcp gives an AI agent a digest that names the root cause, including a semantic failure error-rate alerts miss.](docs/images/tracescribe-overview.svg)
+
 Tracescribe adds triage-ready signals to OpenTelemetry (what the code was trying to do, what should have happened,
 what kind of failure it was, and which decisions it made), and an MCP server that hands an AI agent a compact
 digest of any trace. .NET first.
