@@ -29,7 +29,8 @@ jobs:
           pip install pyyaml
           python spec/tools/generate_java.py --check
 
-      - run: mvn -B -ntp verify
+      # install, not just verify: the next step runs the sample on its own and needs the modules in ~/.m2
+      - run: mvn -B -ntp install
 
       - name: Run the Java sample and export its telemetry
         run: mvn -B -ntp -q -pl samples/claim-intake exec:java -Dexec.args="--export ${{ runner.temp }}/java-claim.jsonl"

@@ -26,7 +26,7 @@ package.
 
 ```bash
 cd java
-mvn verify
+mvn install        # tests, then installs the modules so the sample can run on its own
 ```
 
 The `java` workflow also runs the Java sample and checks its output with the .NET CLI
