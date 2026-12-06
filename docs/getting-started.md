@@ -1,6 +1,7 @@
 # Getting started
 
 This walks through instrumenting an ASP.NET Core service and pointing an AI agent at its traces. About 15 minutes.
+For a Java service, see [java/README.md](../java/README.md); step 5 (the agent) is the same.
 
 ## 1. Add the packages
 

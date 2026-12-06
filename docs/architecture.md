@@ -163,11 +163,40 @@ a model's context. Two defences:
 2. Every tool result is wrapped in `<telemetry>` … `</telemetry>` with a reminder to treat it as data; copies of
    the markers inside the content are neutralised.
 
+## Java SDK
+
+`java/` is a Maven build of three artifacts on OpenTelemetry Java, compiled for Java 11:
+
+```
+tracescribe-semconv   constants generated from spec/attributes.yaml (no dependencies)
+        ▲
+tracescribe-api       Scribe, ScribeOperation, FailureClassifier, DefaultRedactor, metrics   (→ opentelemetry-api)
+        ▲
+tracescribe-sdk       TracescribeSpanExporter, TracescribeLogRecordExporter,
+                      TracescribeLogRecordProcessor, TracescribeAutoConfiguration            (→ opentelemetry-sdk)
+```
+
+It emits the same conventions, so the reading half (backends, digest, MCP server) is shared: the .NET
+`tracescribe-mcp` triages Java services as they are. Two differences from .NET follow from OpenTelemetry Java's
+API:
+
+- **No span processor edits spans.** OpenTelemetry Java has no stable hook for changing a span as it ends
+  (`onEnding` is internal). So `ScribeOperation` records everything about its own span as it goes (outcome, failure
+  class, redacted context, metrics), and `TracescribeSpanExporter` wraps the exporter to infer failure classes and
+  redact context on spans from other instrumentation, working on the exported copy.
+- **The intent travels in the `Context`.** `Scribe` puts the current intent in the OpenTelemetry `Context` next to
+  the span, so `TracescribeLogRecordProcessor` can tag logs from nested non-intent spans. Log bodies are redacted by
+  `TracescribeLogRecordExporter`, because a Java log processor can't change a body.
+
+`TracescribeAutoConfiguration` registers both wrappers and the log processor through the autoconfigure SPI. The
+`java` workflow runs the Java ClaimIntake sample and checks its OTLP/JSON with the .NET CLI, so the two SDKs can't
+drift apart unnoticed.
+
 ## Conventions pipeline
 
 `spec/attributes.yaml` is the source of truth. `spec/tools/generate_dotnet.py` generates
-`TracescribeConventions.g.cs` from it and refuses entries without a `stability`. CI fails if the generated file
-drifts from the YAML.
+`TracescribeConventions.g.cs` and `spec/tools/generate_java.py` the Java constants from it; both refuse entries
+without a `stability`. CI fails if either drifts from the YAML.
 
 ## Compatibility checks
 
@@ -181,11 +210,12 @@ and the API must be compatible with the last release on nuget.org (`PackageValid
 spec/                 conventions: SPEC.md, attributes.yaml, tools/generate_dotnet.py
 collector/            OpenTelemetry Collector config: pipeline redaction, OTLP/JSON file export
 docs/                 user documentation
+java/                 Java SDK: tracescribe-semconv, tracescribe-api, tracescribe-sdk, samples/claim-intake
 dotnet/
   src/                the seven packages
   tests/              unit, netstandard2.0, integration, generator and real-backend tests, MCP smoke test
   samples/ClaimIntake the scenario used throughout the docs
   benchmarks/         BenchmarkDotNet overhead benchmarks
   build/Polyfills.cs  netstandard2.0 compatibility
-.github/workflows/    dotnet.yml (CI), release.yml (publish to nuget.org on a v* tag)
+.github/workflows/    dotnet.yml and java.yml (CI), release.yml (publish to nuget.org on a v* tag)
 ```

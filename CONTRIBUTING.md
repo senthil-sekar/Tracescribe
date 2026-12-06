@@ -22,14 +22,26 @@ dotnet test -c Release
 CI also runs the sample, the CLI, a stdio MCP smoke test (`tests/mcp_smoke.py`) and installs the tool from its
 package.
 
+**Java** (`java/`, Maven, JDK 21; the jars target Java 11):
+
+```bash
+cd java
+mvn install        # tests, then installs the modules so the sample can run on its own
+```
+
+The `java` workflow also runs the Java sample and checks its output with the .NET CLI
+(`java/samples/claim-intake/verify_with_dotnet.py`), so Java changes need the .NET SDK installed to run that check
+locally.
+
 ## Changing the conventions
 
 Edit [`spec/attributes.yaml`](spec/attributes.yaml) and [`spec/SPEC.md`](spec/SPEC.md) together, then regenerate
-the constants:
+the constants for both languages:
 
 ```bash
 pip install pyyaml
 python3 spec/tools/generate_dotnet.py
+python3 spec/tools/generate_java.py
 ```
 
 Every entry needs `stability: stable` or `stability: development`. Stable entries can't be renamed, removed or

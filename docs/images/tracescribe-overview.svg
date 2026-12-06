@@ -117,5 +117,5 @@
   <text class="mono" x="806" y="408"><tspan class="attr-v">2. coverage.check: </tspan><tspan class="wrong">semantic failure</tspan></text>
   <text class="sub" x="806" y="438">the bug error-rate alerts never see</text>
 
-  <text class="sub" x="600" y="484" text-anchor="middle">Tracescribe · OpenTelemetry conventions for triage + an MCP server for AI agents · .NET 8, .NET 10, .NET Framework</text>
+  <text class="sub" x="600" y="484" text-anchor="middle">Tracescribe · OpenTelemetry conventions for triage + an MCP server for AI agents · .NET and Java</text>
 </svg>

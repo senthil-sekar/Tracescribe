@@ -5,6 +5,13 @@ see [docs/versioning.md](docs/versioning.md) for what each kind of release may c
 
 ## Unreleased
 
+### Added
+- **Java SDK (preview, 0.1.0)** in `java/`: `tracescribe-api` (the `Scribe` API on OpenTelemetry Java: operations,
+  outcomes, decisions, failure inference, redaction, metrics), `tracescribe-sdk` (failure inference and redaction on
+  spans from any instrumentation, intent on logs, SDK autoconfiguration) and `tracescribe-semconv` (constants
+  generated from `spec/attributes.yaml` by the new `spec/tools/generate_java.py`). Java 11+.
+- CI (`java.yml`) runs the Java ClaimIntake sample and triages its telemetry with the .NET `tracescribe-mcp` CLI.
+
 ### Docs
 - Shorter README focused on what users need; internals moved to the new [docs/architecture.md](docs/architecture.md),
   generator and chat middleware usage to [getting started](docs/getting-started.md).

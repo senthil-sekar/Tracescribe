@@ -23,6 +23,12 @@ target frameworks inside one package expose the same API.
 - The **text** of triage digests, failure lists and log searches. It's written for language models and may be
   reworded in any release. Parse the data types (`TriageReport`, `RootCauseCandidate`, `LogEntry`), not the text.
 
+## Java
+
+The Java artifacts (`tracescribe-api`, `tracescribe-sdk`, `tracescribe-semconv`) are a preview at 0.x and version
+separately from the .NET packages until they reach 1.0; minor versions may change their API until then. They emit
+the same conventions, at the same stability. They target Java 11+ and OpenTelemetry Java 1.67+.
+
 ## Conventions
 
 The attribute names your services emit are covered by [spec section 10](../spec/SPEC.md#10-versioning-and-stability):

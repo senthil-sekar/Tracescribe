@@ -1,0 +1,47 @@
+name: java
+
+on:
+  push:
+    paths: ["java/**", "spec/**", "dotnet/src/**", ".github/workflows/java.yml"]
+  pull_request:
+    paths: ["java/**", "spec/**", "dotnet/src/**", ".github/workflows/java.yml"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: java
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21" # the build targets Java 11 (maven.compiler.release)
+          cache: maven
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check generated Java constants match spec
+        working-directory: .
+        run: |
+          pip install pyyaml
+          python spec/tools/generate_java.py --check
+
+      # install, not just verify: the next step runs the sample on its own and needs the modules in ~/.m2
+      - run: mvn -B -ntp install
+
+      - name: Run the Java sample and export its telemetry
+        run: mvn -B -ntp -q -pl samples/claim-intake exec:java -Dexec.args="--export ${{ runner.temp }}/java-claim.jsonl"
+
+      # The point of the Java SDK: a Java service's traces are triaged by the same .NET MCP server.
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Triage the Java trace with the .NET tracescribe-mcp CLI
+        run: |
+          dotnet build ../dotnet/src/Tracescribe.Mcp -c Release
+          python samples/claim-intake/verify_with_dotnet.py ${{ runner.temp }}/java-claim.jsonl -- dotnet ../dotnet/src/Tracescribe.Mcp/bin/Release/net8.0/Tracescribe.Mcp.dll
