@@ -10,7 +10,7 @@
 
 Tracescribe adds triage-ready signals to OpenTelemetry (what the code was trying to do, what should have happened,
 what kind of failure it was, and which decisions it made), and an MCP server that hands an AI agent a compact
-digest of any trace. .NET first.
+digest of any trace. For .NET and Java.
 
 > **Status: 1.0.0 release candidate.** The API and the stable conventions are what 1.0 will ship
 > ([versioning](docs/versioning.md)).
@@ -72,6 +72,17 @@ branch, and `op.Hint(...)` to leave a note for whoever triages later. There's al
 [chat-client middleware](docs/getting-started.md#chat-calls) for `Microsoft.Extensions.AI`.
 
 The libraries run on .NET 8, .NET 10 and .NET Framework 4.6.2+.
+
+**Java** (11+) has the same API on OpenTelemetry Java, and the same MCP server triages Java services:
+
+```java
+String number = Scribe.call("claim.fnol.submit", "claim accepted with a claim number", op -> {
+    op.withContext("claim_id", claimId);
+    return claims.submit(request);   // success on return; an exception becomes an inferred failure
+});
+```
+
+See [java/README.md](java/README.md).
 
 ## Triage with an agent
 
@@ -138,11 +149,14 @@ tracescribe-mcp failures --path /tmp/claim.json
 | `Tracescribe.Query` | Reading traces and logs from backends in your own tools |
 | `Tracescribe.Mcp` | The MCP server and CLI (`dotnet tool install`) |
 
+Java: `tracescribe-api`, `tracescribe-sdk` and `tracescribe-semconv` (preview, [java/README.md](java/README.md)).
+
 ## Roadmap
 
 - [ ] 1.0.0, after the release candidate runs in a real service
 - [ ] Azure Monitor checked against a live workspace
-- [ ] Java SDK sharing [`spec/`](spec/SPEC.md)
+- [x] Java SDK sharing [`spec/`](spec/SPEC.md) (preview)
+- [ ] Java: publish to Maven Central, and package the SDK integration as an OpenTelemetry Java agent extension
 
 Past releases: [CHANGELOG.md](CHANGELOG.md).
 
