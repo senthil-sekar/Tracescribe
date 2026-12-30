@@ -14,7 +14,7 @@ see [docs/versioning.md](docs/versioning.md) for what each kind of release may c
 
 ### Changed
 - Build and test the Java artifacts with JDK 25 LTS in CI; retain Java 11 bytecode compatibility.
-- Pin the .NET MCP CLI's transitive `System.Text.Json` dependency to 10.0.16 to resolve high-severity advisories.
+- Pin the .NET MCP CLI and AI extension's `System.Text.Json` dependency to 10.0.16 to resolve high-severity advisories.
 
 ### Docs
 - Shorter README focused on what users need; internals moved to the new [docs/architecture.md](docs/architecture.md),
