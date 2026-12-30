@@ -2,9 +2,10 @@
 
 **The scribe that writes your traces for AI agents to read.**
 
-[![NuGet](https://img.shields.io/nuget/vpre/Tracescribe?label=Tracescribe)](https://www.nuget.org/packages/Tracescribe)
-[![NuGet](https://img.shields.io/nuget/vpre/Tracescribe.Mcp?label=Tracescribe.Mcp)](https://www.nuget.org/packages/Tracescribe.Mcp)
-[![dotnet](https://github.com/senthil-sekar/Tracescribe/actions/workflows/dotnet.yml/badge.svg)](https://github.com/senthil-sekar/Tracescribe/actions/workflows/dotnet.yml)
+[![Stable release](https://img.shields.io/github/v/release/senthil-sekar/Tracescribe?label=Stable%20release)](https://github.com/senthil-sekar/Tracescribe/releases/latest)
+[![Tracescribe NuGet](https://img.shields.io/nuget/v/Tracescribe?label=Tracescribe)](https://www.nuget.org/packages/Tracescribe)
+[![Tracescribe.Mcp NuGet](https://img.shields.io/nuget/v/Tracescribe.Mcp?label=Tracescribe.Mcp)](https://www.nuget.org/packages/Tracescribe.Mcp)
+[![.NET CI](https://github.com/senthil-sekar/Tracescribe/actions/workflows/dotnet.yml/badge.svg?branch=main)](https://github.com/senthil-sekar/Tracescribe/actions/workflows/dotnet.yml)
 
 ![Your service names what it's doing with Scribe.Begin; the signals travel as plain OpenTelemetry data to Jaeger, Tempo, Loki, Azure Monitor or OTLP files; tracescribe-mcp gives an AI agent a digest that names the root cause, including a semantic failure error-rate alerts miss.](docs/images/tracescribe-overview.svg)
 
@@ -153,11 +154,17 @@ Java: `tracescribe-api`, `tracescribe-sdk` and `tracescribe-semconv` (preview, [
 
 ## Roadmap
 
-- [x] .NET and semantic conventions 1.0.0
-- [ ] Validate in a deployed service
-- [ ] Azure Monitor checked against a live workspace
-- [x] Java SDK sharing [`spec/`](spec/SPEC.md) (preview)
-- [ ] Java: publish to Maven Central, and package the SDK integration as an OpenTelemetry Java agent extension
+**Released**
+
+- [x] [.NET SDK, MCP server and semantic conventions 1.0.0](https://github.com/senthil-sekar/Tracescribe/releases/tag/v1.0.0) — stable
+- [x] [Java SDK 0.1.0](java/README.md) — preview, sharing the same conventions
+
+**Next**
+
+- [ ] Validate the .NET SDK in a deployed service.
+- [ ] Validate Azure Monitor against a live workspace and promote the backend to stable.
+- [ ] Publish the Java SDK to Maven Central.
+- [ ] Package the Java SDK integration as an OpenTelemetry Java agent extension.
 
 Past releases: [CHANGELOG.md](CHANGELOG.md).
 
