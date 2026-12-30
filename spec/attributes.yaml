@@ -1,5 +1,5 @@
 # Tracescribe semantic conventions: machine-readable registry.
-# Status: Release candidate for 1.0. See spec/SPEC.md section 10 for the stability rules.
+# Status: Stable 1.0.0. See spec/SPEC.md section 10 for the stability rules.
 #
 # Every attribute, event and metric declares a stability:
 #   stable       never renamed, removed or retyped without a major version
@@ -9,7 +9,7 @@
 #   python3 spec/tools/generate_dotnet.py
 # CI fails if the generated files are out of date.
 
-schema_version: 0.4.0
+schema_version: 1.0.0
 namespace: tracescribe
 meter_name: Tracescribe
 
@@ -18,7 +18,7 @@ attributes:
     stability: stable
     type: string
     brief: Version of the Tracescribe conventions the emitter follows.
-    examples: ["0.4.0"]
+    examples: ["1.0.0"]
 
   # ---- Intent -------------------------------------------------------------
   - id: tracescribe.intent

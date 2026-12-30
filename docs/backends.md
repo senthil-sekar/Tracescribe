@@ -6,7 +6,7 @@
 |---|---|---|---|
 | `jaeger` | Jaeger query API (`/api/traces`) | Loki, if `TRACESCRIBE_LOGS_URL` is set | Jaeger 1.76 (CI, real container) |
 | `tempo` | Grafana Tempo (`/api/traces`, TraceQL `/api/search`) | Loki, if `TRACESCRIBE_LOGS_URL` is set | Tempo 2.9 (CI, real container) |
-| `azuremonitor` | Application Insights tables in a Log Analytics workspace (KQL) | `AppTraces` | Fake endpoint with real response shapes |
+| `azuremonitor` (preview) | Application Insights tables in a Log Analytics workspace (KQL) | `AppTraces` | Fake endpoint with real response shapes |
 | `file` | OTLP/JSON or Jaeger JSON files | OTLP/JSON log files in the same place | CI |
 | (Loki, logs only) | — | Loki 3 query API with OTLP ingestion | Loki 3.5 (CI, real container) |
 
@@ -24,6 +24,12 @@
 | Token scope for a sovereign Azure cloud | `TRACESCRIBE_AZURE_SCOPE` | |
 
 ## MCP clients
+
+**Codex CLI**
+
+```bash
+codex mcp add tracescribe --env TRACESCRIBE_BACKEND=jaeger --env TRACESCRIBE_URL=http://localhost:16686 -- tracescribe-mcp
+```
 
 **Claude Code**
 
@@ -65,7 +71,10 @@ underscores, so `find_logs` filters on `tracescribe_intent`, `trace_id` and `sev
 `{service_name="claims-api"} | tracescribe_intent="claim.fnol.submit" | severity_number >= 13`.
 Multi-tenant Loki needs `TRACESCRIBE_LOGS_HEADER="X-Scope-OrgID: <tenant>"`.
 
-## Azure Monitor / Application Insights
+## Azure Monitor / Application Insights (preview)
+
+The adapter is covered by automated tests using representative response shapes, but has not yet been
+validated against a live Azure workspace.
 
 For services exporting with the Azure Monitor OpenTelemetry distro or exporter, where Tracescribe attributes land
 in `customDimensions` (`Properties` in the workspace tables).

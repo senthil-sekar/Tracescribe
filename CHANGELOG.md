@@ -3,7 +3,11 @@
 All notable changes to the Tracescribe packages and conventions. Versions follow [SemVer](https://semver.org);
 see [docs/versioning.md](docs/versioning.md) for what each kind of release may change.
 
-## Unreleased
+## 1.0.0
+
+First stable .NET release. The .NET public APIs and stable semantic conventions are covered by the
+[versioning policy](docs/versioning.md). Java remains preview (0.1.0); Azure Monitor remains preview pending
+live-workspace validation.
 
 ### Added
 - **Java SDK (preview, 0.1.0)** in `java/`: `tracescribe-api` (the `Scribe` API on OpenTelemetry Java: operations,
@@ -13,10 +17,12 @@ see [docs/versioning.md](docs/versioning.md) for what each kind of release may c
 - CI (`java.yml`) runs the Java ClaimIntake sample and triages its telemetry with the .NET `tracescribe-mcp` CLI.
 
 ### Changed
+- Promote the shared semantic conventions to 1.0.0 without renaming, removing or retyping stable entries.
 - Build and test the Java artifacts with JDK 25 LTS in CI; retain Java 11 bytecode compatibility.
 - Pin the .NET MCP CLI and AI extension's `System.Text.Json` dependency to 10.0.16 to resolve high-severity advisories.
 
 ### Docs
+- Stable installation commands, Codex MCP setup, and explicit preview status for Java and Azure Monitor.
 - Shorter README focused on what users need; internals moved to the new [docs/architecture.md](docs/architecture.md),
   generator and chat middleware usage to [getting started](docs/getting-started.md).
 

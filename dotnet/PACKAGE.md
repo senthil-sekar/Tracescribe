@@ -13,8 +13,8 @@ faster. It also catches *semantic failures*: work that finished without an excep
 | `Tracescribe.Generators` | Source generator for `[Scribe]` partial methods |
 | `Tracescribe.OpenTelemetry` | Span processor, log processor (intent + redaction), meter registration |
 | `Tracescribe.Extensions.AI` | `IChatClient` middleware for Microsoft.Extensions.AI |
-| `Tracescribe.Query` | Jaeger, Tempo, Loki, Azure Monitor and file backends, `TriageService` |
-| `Tracescribe.Mcp` | MCP server and CLI: `dotnet tool install -g Tracescribe.Mcp --prerelease` |
+| `Tracescribe.Query` | Jaeger, Tempo, Loki, Azure Monitor (preview) and file backends, `TriageService` |
+| `Tracescribe.Mcp` | MCP server and CLI: `dotnet tool install -g Tracescribe.Mcp` |
 
 ```csharp
 using var op = Scribe.Begin("claim.fnol.submit", expected: "claim accepted with a claim number")
@@ -31,7 +31,7 @@ catch (Exception ex)
 }
 ```
 
-Docs, the MCP setup for Claude Code, Claude Desktop, Cursor and VS Code, and the convention spec:
+Docs, the MCP setup for Codex, Claude Code, Claude Desktop, Cursor and VS Code, and the convention spec:
 https://github.com/senthil-sekar/tracescribe
 
-Status: 1.0 release candidate. See the versioning policy: https://github.com/senthil-sekar/Tracescribe/blob/main/docs/versioning.md
+Status: .NET 1.0.0 (stable). The Azure Monitor backend and Java SDK remain in preview. See the versioning policy: https://github.com/senthil-sekar/Tracescribe/blob/main/docs/versioning.md

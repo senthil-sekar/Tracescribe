@@ -9,7 +9,7 @@ public final class TracescribeAttributes {
     }
 
     /** Version of the conventions this SDK emits. */
-    public static final String SCHEMA_VERSION_VALUE = "0.4.0";
+    public static final String SCHEMA_VERSION_VALUE = "1.0.0";
 
     /** Prefix shared by every Tracescribe attribute. */
     public static final String PREFIX = "tracescribe.";
