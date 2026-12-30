@@ -1,7 +1,7 @@
-# Tracescribe Semantic Conventions v0.4.0
+# Tracescribe Semantic Conventions v1.0.0
 
-**Status:** Release candidate for 1.0. Every attribute, event and metric is marked *stable* or *development*
-(section 10); the stable set is what 1.0 will freeze.
+**Status:** Stable 1.0.0. Every attribute, event and metric is marked *stable* or *development*
+(section 10); the stable set is covered by the 1.0 compatibility guarantees.
 Machine-readable registry: [`attributes.yaml`](attributes.yaml). SDK constants are generated from it
 (`python3 spec/tools/generate_dotnet.py`), and CI fails if they drift.
 
@@ -205,6 +205,10 @@ From 1.0:
   Tracescribe never redefines them.
 
 Before 1.0, breaking changes bump the minor version.
+
+### Changes in 1.0.0
+
+- First stable version of the conventions. No attribute, event or metric was renamed, removed or retyped.
 
 ### Changes in 0.4.0
 

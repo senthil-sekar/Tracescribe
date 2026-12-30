@@ -2,9 +2,9 @@ name: dotnet
 
 on:
   push:
-    paths: ["dotnet/**", "spec/**", ".github/workflows/dotnet.yml"]
+    paths: ["dotnet/**", "spec/**", ".github/workflows/dotnet.yml", ".github/workflows/release.yml"]
   pull_request:
-    paths: ["dotnet/**", "spec/**", ".github/workflows/dotnet.yml"]
+    paths: ["dotnet/**", "spec/**", ".github/workflows/dotnet.yml", ".github/workflows/release.yml"]
 
 jobs:
   build:
@@ -30,7 +30,8 @@ jobs:
           pip install pyyaml
           python spec/tools/generate_dotnet.py --check
 
-      - run: dotnet restore Tracescribe.sln
+      - name: Restore and audit all dependencies
+        run: dotnet restore Tracescribe.sln -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low
       - run: dotnet build Tracescribe.sln -c Release --no-restore
       # Includes Tracescribe.Backends.Tests against real Jaeger, Tempo and Loki containers. Without Docker those
       # tests would skip; TRACESCRIBE_REQUIRE_BACKENDS makes that a failure instead.
@@ -55,10 +56,8 @@ jobs:
       - name: Pack
         run: dotnet pack Tracescribe.sln -c Release --no-build -o ${{ runner.temp }}/packages
 
-      - name: Install the MCP tool from the package
-        run: |
-          dotnet tool install Tracescribe.Mcp --prerelease --tool-path ${{ runner.temp }}/tool --add-source ${{ runner.temp }}/packages
-          ${{ runner.temp }}/tool/tracescribe-mcp services --path ${{ runner.temp }}/claim-trace.json
+      - name: Smoke test all NuGet packages as an external consumer
+        run: python tests/package_smoke.py ${{ runner.temp }}/packages
 
       - uses: actions/upload-artifact@v7
         with:

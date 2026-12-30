@@ -4,7 +4,7 @@ Tracescribe has two things you depend on, versioned separately: the **packages**
 
 ## Packages
 
-All packages share one version and follow [SemVer](https://semver.org). From 1.0:
+All .NET packages share one version and follow [SemVer](https://semver.org). From 1.0:
 
 | Release | May change |
 |---|---|
@@ -22,6 +22,9 @@ target frameworks inside one package expose the same API.
   names follow the same SemVer rules as the API).
 - The **text** of triage digests, failure lists and log searches. It's written for language models and may be
   reworded in any release. Parse the data types (`TriageReport`, `RootCauseCandidate`, `LogEntry`), not the text.
+
+The Azure Monitor backend is preview: its public .NET API follows SemVer, but live-workspace behavior has not
+yet been validated.
 
 ## Java
 

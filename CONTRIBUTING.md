@@ -19,8 +19,10 @@ dotnet test -c Release
 | `Tracescribe.Generators.Tests` | The `[Scribe]` source generator |
 | `Tracescribe.Backends.Tests` | Real Jaeger, Tempo and Loki in containers. Skipped without Docker, unless `TRACESCRIBE_REQUIRE_BACKENDS=1` (CI sets it) |
 
-CI also runs the sample, the CLI, a stdio MCP smoke test (`tests/mcp_smoke.py`) and installs the tool from its
-package.
+CI also audits direct and transitive NuGet dependencies, runs the sample, the CLI and a stdio MCP smoke test
+(`tests/mcp_smoke.py`), and exercises all seven NuGet packages as an external consumer on .NET 8 and 10
+(`tests/package_smoke.py`). The publishing workflow repeats the audit and package consumer smoke test before
+pushing packages to NuGet.
 
 **Java** (`java/`, Maven, JDK 25; the jars target Java 11):
 

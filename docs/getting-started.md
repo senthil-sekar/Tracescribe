@@ -6,7 +6,7 @@ For a Java service, see [java/README.md](../java/README.md); step 5 (the agent) 
 ## 1. Add the packages
 
 ```bash
-dotnet add package Tracescribe.OpenTelemetry --prerelease
+dotnet add package Tracescribe.OpenTelemetry
 dotnet add package OpenTelemetry.Extensions.Hosting
 dotnet add package OpenTelemetry.Exporter.OpenTelemetryProtocol
 dotnet add package OpenTelemetry.Instrumentation.AspNetCore
@@ -125,8 +125,8 @@ counts operations that finished without an error but did the wrong thing. Put an
 ## 5. Let an agent triage
 
 ```bash
-dotnet tool install -g Tracescribe.Mcp --prerelease
-claude mcp add tracescribe -e TRACESCRIBE_BACKEND=tempo -e TRACESCRIBE_URL=http://localhost:3200 -- tracescribe-mcp
+dotnet tool install -g Tracescribe.Mcp
+codex mcp add tracescribe --env TRACESCRIBE_BACKEND=tempo --env TRACESCRIBE_URL=http://localhost:3200 -- tracescribe-mcp
 ```
 
 Then ask the agent: *"What failed in claims-api in the last hour, and why?"* It calls `find_failures`,

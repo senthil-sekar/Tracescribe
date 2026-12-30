@@ -12,8 +12,8 @@ Tracescribe adds triage-ready signals to OpenTelemetry (what the code was trying
 what kind of failure it was, and which decisions it made), and an MCP server that hands an AI agent a compact
 digest of any trace. For .NET and Java.
 
-> **Status: 1.0.0 release candidate.** The API and the stable conventions are what 1.0 will ship
-> ([versioning](docs/versioning.md)).
+> **Status: .NET 1.0.0 (stable).** The public .NET APIs and stable semantic conventions follow our
+> [versioning policy](docs/versioning.md). Java and the Azure Monitor backend remain in preview.
 
 **Docs:** [Getting started](docs/getting-started.md) · [Backends](docs/backends.md) ·
 [Conventions](spec/SPEC.md) · [Architecture](docs/architecture.md) · [Performance](docs/performance.md) ·
@@ -37,7 +37,7 @@ error-rate alerting never sees. Everything is plain OpenTelemetry data, so it wo
 ## Quick start
 
 ```bash
-dotnet add package Tracescribe.OpenTelemetry --prerelease
+dotnet add package Tracescribe.OpenTelemetry
 ```
 
 Register it with OpenTelemetry. This alone infers failure classes on every span and redacts PII:
@@ -73,7 +73,7 @@ branch, and `op.Hint(...)` to leave a note for whoever triages later. There's al
 
 The libraries run on .NET 8, .NET 10 and .NET Framework 4.6.2+.
 
-**Java** (11+) has the same API on OpenTelemetry Java, and the same MCP server triages Java services:
+**Java** (11+, preview 0.1.0) has the same API on OpenTelemetry Java, and the same MCP server triages Java services:
 
 ```java
 String number = Scribe.call("claim.fnol.submit", "claim accepted with a claim number", op -> {
@@ -87,8 +87,8 @@ See [java/README.md](java/README.md).
 ## Triage with an agent
 
 ```bash
-dotnet tool install -g Tracescribe.Mcp --prerelease
-claude mcp add tracescribe -e TRACESCRIBE_BACKEND=tempo -e TRACESCRIBE_URL=http://localhost:3200 -- tracescribe-mcp
+dotnet tool install -g Tracescribe.Mcp
+codex mcp add tracescribe --env TRACESCRIBE_BACKEND=tempo --env TRACESCRIBE_URL=http://localhost:3200 -- tracescribe-mcp
 ```
 
 Then ask your agent: *"What failed in claims-api in the last hour, and why?"*
@@ -100,8 +100,8 @@ Then ask your agent: *"What failed in claims-api in the last hour, and why?"*
 | `find_logs` | Log lines for an intent (such as `claim.fnol.submit`), a trace or a service |
 | `list_services` | Service names |
 
-It reads **Jaeger, Grafana Tempo, Grafana Loki, Azure Monitor / Application Insights, or OTLP/JSON files**, and
-works with Claude Code, Claude Desktop, Cursor and VS Code. Setup for each: [docs/backends.md](docs/backends.md).
+It reads **Jaeger, Grafana Tempo, Grafana Loki, Azure Monitor / Application Insights (preview), or OTLP/JSON files**, and
+works with Codex, Claude Code, Claude Desktop, Cursor and VS Code. Setup for each: [docs/backends.md](docs/backends.md).
 The same binary is a CLI (`tracescribe-mcp failures`, `digest`, `logs`, `services`). All tools are read-only.
 
 ### What the agent reads
@@ -153,7 +153,8 @@ Java: `tracescribe-api`, `tracescribe-sdk` and `tracescribe-semconv` (preview, [
 
 ## Roadmap
 
-- [ ] 1.0.0, after the release candidate runs in a real service
+- [x] .NET and semantic conventions 1.0.0
+- [ ] Validate in a deployed service
 - [ ] Azure Monitor checked against a live workspace
 - [x] Java SDK sharing [`spec/`](spec/SPEC.md) (preview)
 - [ ] Java: publish to Maven Central, and package the SDK integration as an OpenTelemetry Java agent extension

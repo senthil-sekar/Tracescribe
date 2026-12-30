@@ -8,7 +8,7 @@ namespace Tracescribe.SemanticConventions;
 public static class TracescribeAttributes
 {
     /// <summary>Version of the conventions this SDK emits.</summary>
-    public const string SchemaVersionValue = "0.4.0";
+    public const string SchemaVersionValue = "1.0.0";
 
     /// <summary>Prefix shared by every Tracescribe attribute.</summary>
     public const string Prefix = "tracescribe.";
