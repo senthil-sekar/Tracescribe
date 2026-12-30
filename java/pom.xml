@@ -37,7 +37,7 @@
   </modules>
 
   <properties>
-    <!-- Java 11 so Spring Boot 2 services can use it; built and tested with JDK 21. -->
+    <!-- Java 11 so Spring Boot 2 services can use it; built and tested with JDK 25. -->
     <maven.compiler.release>11</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <opentelemetry.version>1.67.0</opentelemetry.version>

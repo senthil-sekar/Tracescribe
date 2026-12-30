@@ -181,6 +181,6 @@ digest or `find_logs` result is wrong.
 
 ```bash
 cd java
-mvn verify                                   # built and tested with JDK 21; the jars target Java 11
+mvn verify                                   # built and tested with JDK 25; the jars target Java 11
 python3 ../spec/tools/generate_java.py       # after editing spec/attributes.yaml
 ```

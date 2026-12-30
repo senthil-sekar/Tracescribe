@@ -22,7 +22,7 @@ dotnet test -c Release
 CI also runs the sample, the CLI, a stdio MCP smoke test (`tests/mcp_smoke.py`) and installs the tool from its
 package.
 
-**Java** (`java/`, Maven, JDK 21; the jars target Java 11):
+**Java** (`java/`, Maven, JDK 25; the jars target Java 11):
 
 ```bash
 cd java

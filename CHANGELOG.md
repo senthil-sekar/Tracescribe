@@ -12,6 +12,9 @@ see [docs/versioning.md](docs/versioning.md) for what each kind of release may c
   generated from `spec/attributes.yaml` by the new `spec/tools/generate_java.py`). Java 11+.
 - CI (`java.yml`) runs the Java ClaimIntake sample and triages its telemetry with the .NET `tracescribe-mcp` CLI.
 
+### Changed
+- Build and test the Java artifacts with JDK 25 LTS in CI; retain Java 11 bytecode compatibility.
+
 ### Docs
 - Shorter README focused on what users need; internals moved to the new [docs/architecture.md](docs/architecture.md),
   generator and chat middleware usage to [getting started](docs/getting-started.md).
